@@ -25,4 +25,5 @@ jobs:
         run: pip install -r app/requirements-dev.txt
 
       - name: Ejecutar pruebas
-        run: python -m pytest -v -p no:cacheprovider app/tests
+        working-directory: app
+        run: python -m pytest -v -p no:cacheprovider tests
