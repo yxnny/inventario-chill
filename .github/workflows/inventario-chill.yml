@@ -1,0 +1,28 @@
+name: Integracion Continua - Inventario Chill
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r app/requirements-dev.txt
+
+      - name: Ejecutar pruebas
+        run: python -m pytest -v -p no:cacheprovider app/tests
