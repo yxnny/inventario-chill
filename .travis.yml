@@ -1,0 +1,10 @@
+language: python
+
+python:
+  - "3.12"
+
+install:
+  - pip install -r app/requirements-dev.txt
+
+script:
+  - python -m pytest -v -p no:cacheprovider app/tests
